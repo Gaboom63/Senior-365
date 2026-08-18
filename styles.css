@@ -1,0 +1,86 @@
+
+/* FEATURE 5: Super Customizable Theme Variables */
+:root {
+    --bg-color: #0f0f13;
+    --surface-color: rgba(30, 30, 35, 0.7);
+    --accent-color: #6c5ce7;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --glass-blur: blur(16px);
+    --border-radius: 24px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-primary); overflow: hidden; }
+
+/* View Routing System */
+#app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.view {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    overflow-y: auto; padding-bottom: 80px;
+}
+.view.active { opacity: 1; pointer-events: auto; }
+
+/* Premium Header */
+.app-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px; background: var(--surface-color); backdrop-filter: var(--glass-blur);
+    position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+button { background: none; border: none; color: var(--text-primary); font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
+button:active { transform: scale(0.92); }
+button.btn { background: var(--surface-color); padding: 12px 24px; border-radius: 12px; font-weight: 600; }
+button.btn.primary { background: var(--accent-color); }
+
+/* Premium Cards */
+.dashboard, .container { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.premium-card {
+    background: linear-gradient(145deg, var(--surface-color), rgba(20,20,25,0.9));
+    border: 1px solid rgba(255,255,255,0.08); border-radius: var(--border-radius);
+    padding: 30px 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    cursor: pointer; transition: var(--transition);
+}
+.premium-card:hover { border-color: var(--accent-color); transform: translateY(-3px); }
+
+/* FEATURE 2: Camera UI */
+#camera-feed { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s ease; }
+.camera-controls {
+    position: absolute; bottom: 40px; width: 100%; display: flex; justify-content: center; z-index: 10;
+}
+.capture-btn {
+    width: 70px; height: 70px; border-radius: 50%; border: 4px solid white;
+    background: rgba(255,255,255,0.3); backdrop-filter: blur(5px); cursor: pointer;
+}
+
+/* FEATURE 7 & 10: Gallery Grid, Folders & Placeholders */
+.folder-strip { display: flex; gap: 10px; overflow-x: auto; padding: 10px 20px; scrollbar-width: none; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; padding: 20px; }
+.gallery-item { border-radius: 12px; width: 100%; aspect-ratio: 1; object-fit: cover; position: relative; }
+.gallery-item.selected { border: 3px solid var(--accent-color); opacity: 0.8; }
+
+.gallery-placeholder {
+    background: rgba(255,255,255,0.03); border-radius: 12px;
+    width: 100%; aspect-ratio: 1; border: 1px dashed rgba(255,255,255,0.1);
+}
+
+/* FEATURE 4: Fancy Confirmations */
+.toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: var(--accent-color); color: white; padding: 12px 24px; border-radius: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: slideUp 0.3s ease forwards; font-weight: 500; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center; transition: opacity 0.3s; }
+.modal-overlay.hidden { opacity: 0; pointer-events: none; }
+.premium-modal { background: var(--bg-color); padding: 30px; border-radius: var(--border-radius); border: 1px solid rgba(255,255,255,0.1); width: 90%; max-width: 400px; text-align: center; }
+.modal-actions { display: flex; gap: 15px; margin-top: 20px; justify-content: center; }
+
+/* Floating Action Button */
+.fab {
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+    border-radius: 50%; background: var(--accent-color); color: white;
+    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4); z-index: 50; display: flex;
+    justify-content: center; align-items: center; font-size: 1.5rem;
+}
